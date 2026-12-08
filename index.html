@@ -352,7 +352,7 @@ tbody tr{animation:chipIn .3s backwards}
     <span id="homePbBadge" class="badge best" hidden></span>
   </div>
   <ul>
-    <li>Se clicar antes do verde, a rodada é repetida e não conta como perda.</li>
+    <li>Se clicar antes do verde, o teste recomeça do zero (rodada 1).</li>
     <li>O ranking mostra os 10 melhores.</li>
   </ul>
   <div style="display:grid;gap:10px;margin-top:4px">
@@ -515,8 +515,8 @@ function press(e){
   let t=e.timeStamp; const now=performance.now();
   if(!(t>0)||t>now) t=now;
   if(G.state==='wait'){
-    clearTimeout(G.timer); G.early++; G.state='lock'; hud();
-    setView('early','Cedo demais!','Essa rodada não conta. Vamos repetir…'); vib(80);
+    clearTimeout(G.timer); G.early++; G.times=[]; G.state='lock'; hud();
+    setView('early','Cedo demais!','Você volta para a rodada 1. Recomeçando do zero…'); vib(80);
     G.timer=setTimeout(nextWait,1500);
   }else if(G.state==='go'){
     const rt=Math.max(1,t-G.tGo); G.state='lock'; G.times.push(rt); hud();
@@ -572,7 +572,7 @@ function finish(){
     return s;
   }));
 
-  $('resInfo').textContent='Você jogou a '+R.hz+' Hz'+(R.early?' · '+R.early+' clique(s) antecipado(s) repetido(s)':'')+' · Consistência ±'+Math.round(Math.sqrt(R.times.reduce((a,t)=>a+(t-R.avg)**2,0)/ROUNDS))+' ms · ★ = rodada mais rápida.';
+  $('resInfo').textContent='Você jogou a '+R.hz+' Hz'+(R.early?' · '+R.early+' reinício(s) por clique antecipado':'')+' · Consistência ±'+Math.round(Math.sqrt(R.times.reduce((a,t)=>a+(t-R.avg)**2,0)/ROUNDS))+' ms · ★ = rodada mais rápida.';
   $('btnSend').disabled=false; setMsg('');
   const sn=savedName(); if(sn) $('nameIn').value=sn;
   show('result');
